@@ -14,6 +14,7 @@ export type ChristmasMode = "off" | "simple" | "full";
 /** Struktur der siteSettings aus Sanity */
 export type SiteSettings = {
   christmasThemeMode: ChristmasMode;
+  winterDesignEnabled?: boolean;
   christmasGreetingText?: string;
   christmasStartDate?: string;
   christmasEndDate?: string;
@@ -23,6 +24,7 @@ export type SiteSettings = {
 const SITE_SETTINGS_QUERY = groq`
 *[_type == "siteSettings" && _id == "siteSettings"][0] {
   christmasThemeMode,
+  winterDesignEnabled,
   christmasGreetingText,
   christmasStartDate,
   christmasEndDate
@@ -42,7 +44,7 @@ export async function fetchSiteSettings(): Promise<SiteSettings | null> {
   }
 
   try {
-    return await client.fetch(
+    return await client.withConfig({ useCdn: false }).fetch(
       SITE_SETTINGS_QUERY,
       {},
       {
@@ -67,7 +69,7 @@ export async function fetchSiteSettings(): Promise<SiteSettings | null> {
  * - Wenn Datumsbereich gesetzt → nur aktiv wenn im Bereich
  */
 export function getEffectiveChristmasMode(settings: SiteSettings | null): ChristmasMode {
-  if (!settings || settings.christmasThemeMode === "off") {
+  if (settings?.christmasThemeMode !== "simple" && settings?.christmasThemeMode !== "full") {
     return "off";
   }
 

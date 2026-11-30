@@ -1,96 +1,59 @@
-// src/components/PortfolioGallery.tsx
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
-import { alleReferenzen, ReferenzBild } from "@/lib/referenzen-data";
-import { Button } from "@/components/ui/button";
-import Lightbox from "yet-another-react-lightbox";
+import { Expand } from "lucide-react";
+import type { ReferenzBild } from "@/lib/referenzen-data";
 import "yet-another-react-lightbox/styles.css";
 
-const filters = ["Alle", "Bau & Montage", "Innenausbau", "Reinigung", "Garten"];
+const Lightbox = dynamic(() => import("yet-another-react-lightbox"), { ssr: false });
 
-export const PortfolioGallery = () => {
-  const [activeFilter, setActiveFilter] = useState("Alle");
-  const [filteredImages, setFilteredImages] = useState<ReferenzBild[]>([]);
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [lightboxIndex, setLightboxIndex] = useState(0);
-
-  useEffect(() => {
-    if (activeFilter === "Alle") {
-      setFilteredImages(alleReferenzen);
-    } else {
-      setFilteredImages(
-        alleReferenzen.filter((image) => image.category === activeFilter)
-      );
-    }
-  }, [activeFilter]);
-
-  const openLightbox = (imageSrc: string) => {
-    const imageIndex = filteredImages.findIndex((img) => img.src === imageSrc);
-    setLightboxIndex(imageIndex);
-    setLightboxOpen(true);
-  };
+export function PortfolioGallery({ bilder }: { bilder: ReferenzBild[] }) {
+  const [bildIndex, setBildIndex] = useState<number | null>(null);
 
   return (
-    <section className="bg-background py-24">
-      <div className="container mx-auto px-4">
-        {/* Filter-Buttons */}
-        <div className="flex flex-wrap justify-center gap-2 mb-12">
-          {filters.map((filter) => (
-            <Button
-              key={filter}
-              variant={activeFilter === filter ? "default" : "outline"}
-              onClick={() => setActiveFilter(filter)}
+    <>
+      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {bilder.map((bild, index) => (
+          <li key={bild.src}>
+            <button
+              type="button"
+              className="group block h-full w-full overflow-hidden rounded-2xl border border-border bg-card text-left text-card-foreground transition-colors hover:border-brand/60 focus-visible:rounded-2xl"
+              aria-label={`${bild.title}, Bild öffnen`}
+              aria-haspopup="dialog"
+              onClick={() => setBildIndex(index)}
             >
-              {filter}
-            </Button>
-          ))}
-        </div>
-
-        {/* Die animierte Galerie */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
-        >
-          <AnimatePresence>
-            {filteredImages.map((img) => (
-              <motion.div
-                key={img.src}
-                layout
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.8 }}
-                transition={{ duration: 0.4, ease: "easeInOut" }}
-                className="relative overflow-hidden rounded-xl shadow-lg group cursor-pointer aspect-[3/4]"
-                onClick={() => openLightbox(img.src)}
-              >
+              <div className="relative aspect-[4/3] overflow-hidden bg-muted">
                 <Image
-                  src={img.src}
-                  alt={img.title}
+                  src={bild.src}
+                  alt=""
                   fill
-                  className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                  className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.04]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent transition-opacity duration-300 opacity-0 group-hover:opacity-100" />
-                <div className="absolute bottom-0 left-0 p-4 text-white transition-transform duration-300 translate-y-4 group-hover:translate-y-0">
-                  <h3 className="font-bold">{img.title}</h3>
-                  <p className="text-sm opacity-80">{img.category}</p>
-                </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
-      </div>
+                <span className="absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-slate-950/75 text-white" aria-hidden="true">
+                  <Expand size={15} />
+                </span>
+              </div>
+              <div className="px-4 py-3.5">
+                <span className="block text-sm font-semibold">{bild.title}</span>
+                {bild.rubrik && <span className="mt-1 block text-xs text-muted-foreground">{bild.rubrik}</span>}
+              </div>
+            </button>
+          </li>
+        ))}
+      </ul>
 
-      <Lightbox
-        open={lightboxOpen}
-        close={() => setLightboxOpen(false)}
-        slides={filteredImages.map((img) => ({ src: img.src }))}
-        index={lightboxIndex}
-      />
-    </section>
+      {bildIndex !== null && (
+        <Lightbox
+          open
+          close={() => setBildIndex(null)}
+          slides={bilder.map((bild) => ({ src: bild.src, alt: bild.title }))}
+          index={bildIndex}
+          labels={{ Close: "Schließen", Next: "Nächstes Bild", Previous: "Vorheriges Bild" }}
+        />
+      )}
+    </>
   );
-};
+}

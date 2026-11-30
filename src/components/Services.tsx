@@ -22,7 +22,7 @@ const itemVariants = {
 
 const Services = () => {
   return (
-    <section id="leistungen" className="py-20 lg:py-28 bg-background">
+    <section id="leistungen" className="scroll-mt-24 py-20 lg:scroll-mt-36 lg:py-28 bg-background">
       <div className="container mx-auto px-4 text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

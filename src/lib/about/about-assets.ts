@@ -5,10 +5,11 @@
  * Layout-Shift ausbleibt. Die Werte entsprechen den Dateien in
  * /public/bilder_ordner.
  */
-import type { AboutImageData } from "./types";
+import type { AboutFigureData, AboutImageData } from "./types";
 
 type AboutAssetCatalog = {
   hero: AboutImageData;
+  archivePhoto: AboutFigureData;
   leadership: AboutImageData;
   owner: AboutImageData;
   handwerkskammer: AboutImageData;
@@ -24,6 +25,14 @@ export const ABOUT_ASSETS: AboutAssetCatalog = {
     height: 1264,
     sizes: "(min-width: 1024px) 45vw, 100vw",
     priority: true,
+  },
+  archivePhoto: {
+    src: "/bilder_ordner/ueberuns/alexander_2016_beginne_der_firma.jpg",
+    alt: "Alexander Ergart im weißen T-Shirt mit dem blauen Firmenlogo",
+    width: 1200,
+    height: 1600,
+    sizes: "(min-width: 640px) 224px, 65vw",
+    caption: "Alexander Ergart im Jahr 2016",
   },
   /**
    * ACHTUNG, Alt-Text bewusst geaendert: die Datei zeigt drei Mitarbeiter in

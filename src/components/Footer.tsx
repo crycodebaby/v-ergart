@@ -17,6 +17,7 @@
  */
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { ChevronRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { trackCTAClick } from "@/lib/analytics";
 import { NAV_ITEMS, NAV_SECONDARY, type NavGroup } from "@/lib/navigation";
@@ -70,7 +71,7 @@ const PARTNER_LINKS = [
   { href: SITE_LINKS.external.smairys, label: "Smairys Netz-Manufaktur" },
 ] as const;
 
-const Footer = () => {
+const Footer = ({ winterDecoration }: { winterDecoration?: ReactNode }) => {
   return (
     <footer className="bg-background text-foreground">
       {/* Haupt-Footer mit Blueprint-Thema */}
@@ -228,6 +229,8 @@ const Footer = () => {
           </div>
         </div>
       </div>
+
+      {winterDecoration}
 
       {/* Credit-/Rechtliches-Leiste */}
       <div className="border-t border-border/20 bg-muted py-4 text-muted-foreground safe-bottom">

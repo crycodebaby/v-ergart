@@ -53,6 +53,7 @@ const TIMELINE_STATIONS: AboutStation[] = [
     text:
       "Alexander Ergart macht nach über 13 Jahren in logistik- und handwerksnahen Abläufen den eigenen Betrieb auf.",
     badge: "HWK Düsseldorf",
+    figure: ABOUT_ASSETS.archivePhoto,
   },
   {
     id: "s-2019",

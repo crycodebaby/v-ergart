@@ -140,6 +140,24 @@ export default function AboutTimeline() {
                   </p>
                 ) : null}
 
+                {station.figure ? (
+                  <figure className="mt-6 max-w-56">
+                    <Image
+                      src={station.figure.src}
+                      alt={station.figure.alt}
+                      width={station.figure.width}
+                      height={station.figure.height}
+                      sizes={station.figure.sizes}
+                      className="h-auto w-full rounded-2xl border border-border"
+                    />
+                    {station.figure.caption ? (
+                      <figcaption className="mt-2 text-sm text-muted-foreground">
+                        {station.figure.caption}
+                      </figcaption>
+                    ) : null}
+                  </figure>
+                ) : null}
+
                 {/* Partner-Beleg: dasselbe Gewicht wie ein Badge, nur mit
                     Logo. `dark:invert` wie im Footer — die Datei ist schwarz
                     auf Transparenz und verschwände sonst im Dark Mode. Das

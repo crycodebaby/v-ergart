@@ -36,7 +36,7 @@ import {
   NavigationMenuLink,
 } from "@/components/ui/navigation-menu";
 
-export default function Header() {
+export default function Header({ winterDecoration }: { winterDecoration?: React.ReactNode }) {
   const pathname = usePathname() ?? "/";
   const [menuOpen, setMenuOpen] = React.useState(false);
 
@@ -94,7 +94,8 @@ export default function Header() {
         </div>
 
         {/* Hauptleiste */}
-        <header className="w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 safe-top">
+        <header className="relative w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 safe-top">
+          {winterDecoration}
           <div className="container mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 nav-desktop:h-24">
             <Link
               href="/"

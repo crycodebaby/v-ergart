@@ -74,6 +74,7 @@ export interface AboutStation {
   title: string;
   text: string;
   badge?: string;
+  figure?: AboutFigureData;
   /**
    * Partner, der an dieser Station dazugekommen ist. Wird als Logo plus Name
    * unter dem Text gezeigt — ein Beleg, den man wiedererkennt, statt einer

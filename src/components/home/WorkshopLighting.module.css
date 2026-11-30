@@ -1,0 +1,229 @@
+.lights {
+  --ignition-delay: calc(var(--shutter-delay) + 630ms);
+  --ignition-duration: 690ms;
+  --blink-period: 850ms;
+  --first-blink: calc(var(--ignition-delay) + var(--ignition-duration) + 2s);
+  --idle-delay: calc(var(--first-blink) + 3 * var(--blink-period) + 7s);
+  --idle-period: 20s;
+
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.lights[data-lighting="rear"] {
+  --ignition-delay: 260ms;
+  --ignition-duration: 520ms;
+}
+
+.lights > div {
+  position: absolute;
+  inset: 0;
+}
+
+.ignition {
+  animation: lights-on var(--ignition-duration) ease-out var(--ignition-delay) both;
+}
+
+.startSignals {
+  opacity: 0;
+  animation: turn-signal var(--blink-period) linear var(--first-blink) 3;
+}
+
+.startReverse {
+  opacity: 0;
+  animation: reverse-check 1550ms ease-in-out 950ms;
+}
+
+.idleGlow,
+.idleSignal {
+  opacity: 0;
+  animation: idle-glow var(--idle-period) linear calc(var(--idle-delay) + var(--cue-offset, 0s)) infinite paused;
+}
+
+.idleSignal {
+  animation-name: idle-signal;
+}
+
+.lights[data-idle-running="true"] :is(.idleGlow, .idleSignal) {
+  animation-play-state: running;
+}
+
+.lights[data-effects-paused="true"] :is(.ignition, .startSignals, .startReverse) {
+  animation-play-state: paused;
+}
+
+.lights[data-effects-paused="true"] .ignition {
+  opacity: 1 !important;
+}
+
+.lights[data-effects-paused="true"] :is(.startSignals, .startReverse),
+.lights[data-idle-running="false"] :is(.idleGlow, .idleSignal) {
+  opacity: 0 !important;
+}
+
+.farCue { --cue-offset: 0.8s; }
+.nearGlowCue { --cue-offset: 3.2s; }
+.nearSignalCue { --cue-offset: 4s; }
+.floorCue { --cue-offset: 6.5s; }
+
+/* The coordinates follow the original 1122 × 1402 image plane, before cropping. */
+.signalFront,
+.signalFar,
+.signalMirror,
+.signalTailLeft,
+.signalTailRight {
+  position: absolute;
+  top: var(--lens-y);
+  left: var(--lens-x);
+  width: var(--lens-width);
+  height: var(--lens-height);
+  background: radial-gradient(ellipse, #fff3c2 5%, #ffbd50 26%, rgb(255 125 14 / 0.62) 48%, transparent 73%);
+  transform: translate(-50%, -50%) rotate(var(--lens-angle, 0deg));
+}
+
+.signalFront {
+  --lens-x: 36.5%;
+  --lens-y: 51.25%;
+  --lens-width: 3.25%;
+  --lens-height: 2.65%;
+  --lens-angle: 24deg;
+}
+
+.signalMirror {
+  --lens-x: 50.95%;
+  --lens-y: 46.22%;
+  --lens-width: 2.55%;
+  --lens-height: 3.6%;
+  --lens-angle: -6deg;
+}
+
+.signalFar {
+  --lens-x: 9.35%;
+  --lens-y: 51.75%;
+  --lens-width: 2.55%;
+  --lens-height: 2.3%;
+  --lens-angle: 28deg;
+}
+
+.signalTailLeft {
+  --lens-x: 5.42%;
+  --lens-y: 51.77%;
+  --lens-width: 2.35%;
+  --lens-height: 4.1%;
+}
+
+.signalTailRight {
+  --lens-x: 36.86%;
+  --lens-y: 52%;
+  --lens-width: 3.25%;
+  --lens-height: 4.3%;
+}
+
+.lampNear,
+.lampFar,
+.lightSpill {
+  position: absolute;
+}
+
+.lampNear,
+.lampFar {
+  background: radial-gradient(ellipse, #f8feff 4%, #daedff 21%, rgb(138 195 255 / 0.48) 48%, transparent 73%);
+  filter: blur(0.35px);
+}
+
+.lampNear {
+  top: 52.4%;
+  left: 32%;
+  width: 12.2%;
+  height: 2%;
+  transform: translate(-50%, -50%) rotate(-18deg);
+}
+
+.lampFar {
+  top: 52.8%;
+  left: 9.1%;
+  width: 4.2%;
+  height: 1.4%;
+  transform: translate(-50%, -50%) rotate(48deg);
+}
+
+.lightSpill {
+  top: 49.4%;
+  left: -12%;
+  width: 57%;
+  height: 28%;
+  background:
+    radial-gradient(ellipse at 77% 12%, rgb(137 190 255 / 0.38), transparent 22%),
+    radial-gradient(ellipse at 37% 13%, rgb(166 213 255 / 0.32), transparent 14%),
+    radial-gradient(ellipse at 35% 81%, rgb(156 209 255 / 0.3), transparent 53%);
+  transform: rotate(-8deg);
+  filter: blur(3px);
+}
+
+.tailRed {
+  --red-lens: rgb(255 102 94 / 0.92) 4%, rgb(255 48 47 / 0.72) 34%, rgb(255 17 43 / 0.4) 57%, transparent 100%;
+
+  background:
+    radial-gradient(ellipse 1.45% 3.1% at 5.9% 49%, var(--red-lens)),
+    radial-gradient(ellipse 1.55% 1.75% at 5.88% 56.38%, var(--red-lens)),
+    radial-gradient(ellipse 2.2% 3.35% at 36.84% 48.74%, var(--red-lens)),
+    radial-gradient(ellipse 2.15% 1.95% at 36.84% 56.54%, var(--red-lens));
+}
+
+.reverseWhite {
+  --clear-lens: #fff 4%, rgb(220 241 255 / 0.94) 30%, rgb(171 210 255 / 0.44) 59%, transparent 100%;
+
+  background:
+    radial-gradient(ellipse 1.35% 1.55% at 5.9% 54.21%, var(--clear-lens)),
+    radial-gradient(ellipse 1.75% 1.7% at 36.57% 54.08%, var(--clear-lens)),
+    radial-gradient(ellipse 24% 4% at 15% 73%, rgb(191 220 255 / 0.22), transparent);
+}
+
+.brakeGlow {
+  background:
+    radial-gradient(ellipse 3.45% 0.7% at 20.92% 30.3%, #ff8d7e, rgb(250 25 36 / 0.64) 60%, transparent),
+    radial-gradient(ellipse 18% 5% at 20% 72.5%, rgb(255 53 67 / 0.22), transparent),
+    radial-gradient(ellipse 2.3% 3.6% at 5.9% 49%, rgb(255 71 62 / 0.68), transparent),
+    radial-gradient(ellipse 3.05% 4.1% at 36.84% 48.74%, rgb(255 71 62 / 0.71), transparent);
+}
+
+@keyframes lights-on {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes turn-signal {
+  0%, 58%, 100% { opacity: 0; }
+  9%, 43% { opacity: 1; }
+}
+
+@keyframes reverse-check {
+  0%, 100% { opacity: 0; }
+  32%, 64% { opacity: 1; }
+}
+
+@keyframes idle-signal {
+  0%, 4%, 100% { opacity: 0; }
+  1%, 2.8% { opacity: 1; }
+}
+
+@keyframes idle-glow {
+  0%, 12%, 100% { opacity: 0; }
+  4%, 6% { opacity: 0.85; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lights {
+    opacity: 0.65 !important;
+  }
+
+  .ignition,
+  .startSignals,
+  .startReverse,
+  .idleGlow,
+  .idleSignal {
+    animation: none;
+  }
+}

@@ -25,7 +25,9 @@ import {
   AnnouncementTopBarProvider,
   AnnouncementBannerProvider,
 } from "@/components/AnnouncementProvider";
-import { ChristmasProvider, getChristmasMode } from "@/components/christmas";
+import { ChristmasProvider } from "@/components/christmas";
+import { WinterFooterScene, WinterHeaderSnow, WinterSnowfall } from "@/components/winter/WinterDecorations";
+import { fetchSiteSettings, getEffectiveChristmasMode } from "@/lib/site-settings-queries";
 import PlausibleProvider from "next-plausible";
 import { GoogleTagManager } from '@next/third-parties/google';
 import CookieBanner from "@/components/CookieBanner";
@@ -74,8 +76,9 @@ export const viewport: Viewport = {
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  // Lade Weihnachtsmodus für data-Attribut (parallel zum Render)
-  const christmasMode = await getChristmasMode();
+  const settings = await fetchSiteSettings();
+  const christmasMode = getEffectiveChristmasMode(settings);
+  const winterEnabled = settings?.winterDesignEnabled === true;
 
   return (
     <PlausibleProvider
@@ -87,6 +90,7 @@ export default async function RootLayout({
         lang="de"
         suppressHydrationWarning
         data-christmas={christmasMode}
+        data-winter={winterEnabled ? "on" : "off"}
       >
         <head>
           {/* Google Consent Mode v2 Default State */}
@@ -141,12 +145,13 @@ export default async function RootLayout({
 
           <Providers>
             {/* Weihnachts-Effekte (Lichterkette, Gruß) - ganz oben */}
-            <ChristmasProvider />
+            <ChristmasProvider mode={christmasMode} greetingText={settings?.christmasGreetingText} winterEnabled={winterEnabled} />
+            {winterEnabled && <WinterSnowfall />}
 
             {/* Schmale Mitteilungs-Leiste (vor Header) */}
             <AnnouncementTopBarProvider />
 
-            <Header />
+            <Header winterDecoration={winterEnabled ? <WinterHeaderSnow /> : undefined} />
 
             {/* Großes Mitteilungs-Banner (nach Header) */}
             <AnnouncementBannerProvider />
@@ -156,7 +161,7 @@ export default async function RootLayout({
               {children}
             </main>
 
-            <Footer />
+            <Footer winterDecoration={winterEnabled ? <WinterFooterScene /> : undefined} />
           </Providers>
 
           {/* UI-Utility kann außerhalb von main bleiben */}

@@ -1,87 +1,126 @@
-// src/lib/referenzen-data.ts
+export const PROJEKTMAPPEN = [
+  {
+    slug: "fenstermontage-fensteraustausch",
+    title: "Fenstermontage & Fensteraustausch",
+  },
+  {
+    slug: "renovierung-innenausbau-bauarbeiten",
+    title: "Renovierung, Innenausbau & Bauarbeiten",
+  },
+  {
+    slug: "estrich-bodenverlegung",
+    title: "Estrich & Bodenverlegung",
+  },
+] as const;
 
-// Wir definieren jetzt den Typ für ein einzelnes Bild
+export type ProjektSlug = (typeof PROJEKTMAPPEN)[number]["slug"];
+
 export type ReferenzBild = {
   src: string;
   title: string;
-  category: "Bau & Montage" | "Reinigung" | "Garten" | "Innenausbau";
-};
+} & (
+  | { projekt: ProjektSlug; rubrik?: never }
+  | { projekt?: never; rubrik: "Gebäudereinigung" | "Kranarbeiten" }
+);
 
-// Eine einzige, flache Liste mit allen Bildern
-export const alleReferenzen: ReferenzBild[] = [
+const FENSTER = "fenstermontage-fensteraustausch";
+const BAU = "renovierung-innenausbau-bauarbeiten";
+const BODEN = "estrich-bodenverlegung";
+const VERZEICHNIS = "/bilder_ordner/referenzen/";
+
+// Die ersten drei Bilder einer Mappe bilden in dieser Reihenfolge ihre Vorschau.
+// Bilder ohne `projekt` erscheinen direkt in der Übersicht.
+const REFERENZEN: ReferenzBild[] = [
   {
-    src: "/bilder_ordner/referenzen/titelbild.webp",
-    title: "Fenstermontage an moderner Fassade",
-    category: "Bau & Montage",
+    src: `${VERZEICHNIS}fensterelement-montage-hochheben-präziser-einbau.webp`,
+    title: "Präziser Einbau eines großen Fensterelements",
+    projekt: FENSTER,
   },
   {
-    src: "/bilder_ordner/referenzen/der-hausmeister-profi-bauarbeiten.webp",
-    title: "Anspruchsvolle Bauarbeiten",
-    category: "Bau & Montage",
+    src: `${VERZEICHNIS}titelbild.webp`,
+    title: "Aufmaß am Fensterprofil",
+    projekt: FENSTER,
   },
   {
-    src: "/bilder_ordner/referenzen/spezielle-kranarbeiten-in-urbaner-umgebung.webp",
-    title: "Spezielle Kranarbeiten",
-    category: "Bau & Montage",
+    src: `${VERZEICHNIS}silikon-blech-verklebung-neben-fensterelement.webp`,
+    title: "Detailverklebung am Fensterelement",
+    projekt: FENSTER,
   },
   {
-    src: "/bilder_ordner/referenzen/neubau-wohnung-bodenverlegung-laminat-aus-deutscher-manufaktur-hochwertiger-laminatboden.webp",
-    title: "Hochwertige Bodenverlegung",
-    category: "Innenausbau",
+    src: `${VERZEICHNIS}custom-maße-maßanfertigung-fensterelement-auf-anhaenger-transport.webp`,
+    title: "Transport einer Maßanfertigung",
+    projekt: FENSTER,
   },
   {
-    src: "/bilder_ordner/referenzen/neu-verlegter-estrich-boden-in-wohnanlage.webp",
-    title: "Fachgerechte Estricharbeiten",
-    category: "Innenausbau",
+    src: `${VERZEICHNIS}mehrere-fensterelemente-auf-anhaenger-festgeschnallt-sicherer-transport.webp`,
+    title: "Sicherer Transport mehrerer Fensterelemente",
+    projekt: FENSTER,
   },
   {
-    src: "/bilder_ordner/referenzen/fensterelement-montage-hochheben-präziser-einbau.webp",
-    title: "Präziser Einbau von Fensterelementen",
-    category: "Bau & Montage",
+    src: `${VERZEICHNIS}mehrere-fensterlemente-auf-anhaenger-festgeschnallt-sicherer-transport.webp`,
+    title: "Fensterelemente auf dem Montageanhänger",
+    projekt: FENSTER,
   },
   {
-    src: "/bilder_ordner/referenzen/stuetz-balken-installiert-tragfaehigkeit-verbessern-fensterbalkon-terrassenelement.webp",
-    title: "Installation von Stützbalken",
-    category: "Bau & Montage",
+    src: `${VERZEICHNIS}riesiges-fensterelement-auf-anhaenger.webp`,
+    title: "Logistik für ein großformatiges Fensterelement",
+    projekt: FENSTER,
   },
   {
-    src: "/bilder_ordner/referenzen/silikon-blech-verklebung-neben-fensterelement.webp",
-    title: "Detailverklebung an Fassade",
-    category: "Bau & Montage",
+    src: `${VERZEICHNIS}der-hausmeister-profi-bauarbeiten.webp`,
+    title: "Bauarbeiten im Innenbereich",
+    projekt: BAU,
   },
   {
-    src: "/bilder_ordner/referenzen/gartenpflege-neuss-renovierung.webp",
-    title: "Gartenpflege und Renovierung",
-    category: "Garten",
+    src: `${VERZEICHNIS}gartenpflege-neuss-renovierung.webp`,
+    title: "Renovierter Wohnraum",
+    projekt: BAU,
   },
   {
-    src: "/bilder_ordner/referenzen/gebaeudereinigung-privathaushalt-neuss-fenster.webp",
-    title: "Gebäudereinigung bei Privathaushalt",
-    category: "Reinigung",
+    src: `${VERZEICHNIS}stuetz-balken-installiert-tragfaehigkeit-verbessern-fensterbalkon-terrassenelement.webp`,
+    title: "Montage von Stützbalken",
+    projekt: BAU,
   },
   {
-    src: "/bilder_ordner/referenzen/custom-maße-maßanfertigung-fensterelement-auf-anhaenger-transport.webp",
-    title: "Transport von Maßanfertigungen",
-    category: "Bau & Montage",
+    src: `${VERZEICHNIS}einbaue-tuerelement-nebeneingangstuer-hoening-qualitaetstuer.webp`,
+    title: "Montierte HÖNING-Nebeneingangstür",
+    projekt: BAU,
   },
   {
-    src: "/bilder_ordner/referenzen/einbaue-tuerelement-nebeneingangstuer-hoening-qualitaetstuer.webp",
-    title: "Einbau einer Höning Qualitätstür",
-    category: "Bau & Montage",
+    src: `${VERZEICHNIS}neubau-wohnung-bodenverlegung-laminat-aus-deutscher-manufaktur-hochwertiger-laminatboden.webp`,
+    title: "Laminatboden im Wohnraum",
+    projekt: BODEN,
   },
   {
-    src: "/bilder_ordner/referenzen/mehrere-fensterelemente-auf-anhaenger-festgeschnallt-sicherer-transport.webp",
-    title: "Sicherer Transport von Fensterelementen",
-    category: "Bau & Montage",
+    src: `${VERZEICHNIS}neu-verlegter-estrich-boden-in-wohnanlage.webp`,
+    title: "Frisch verlegter Estrich in einer Wohnanlage",
+    projekt: BODEN,
   },
   {
-    src: "/bilder_ordner/referenzen/reinigungsservice-neuss-fensterbau.webp",
-    title: "Reinigung nach Fensterbau",
-    category: "Reinigung",
+    src: `${VERZEICHNIS}neueinbau-fensterelement-und-bodenverlegung-mit-lasermessung-maßgenauigkeit.webp`,
+    title: "Aufmaß für Fenstereinbau und Bodenverlegung",
+    projekt: BODEN,
   },
   {
-    src: "/bilder_ordner/referenzen/riesiges-fensterelement-auf-anhaenger.webp",
-    title: "Logistik für riesiges Fensterelement",
-    category: "Bau & Montage",
+    src: `${VERZEICHNIS}spezielle-kranarbeiten-in-urbaner-umgebung.webp`,
+    title: "Kraneinsatz im Stadtgebiet",
+    rubrik: "Kranarbeiten",
+  },
+  {
+    src: `${VERZEICHNIS}gebaeudereinigung-privathaushalt-neuss-fenster.webp`,
+    title: "Gebäudereinigung an einem Privathaushalt",
+    rubrik: "Gebäudereinigung",
+  },
+  {
+    src: `${VERZEICHNIS}reinigungsservice-neuss-fensterbau.webp`,
+    title: "Reinigung nach dem Fensterbau",
+    rubrik: "Gebäudereinigung",
   },
 ];
+
+export const PROJEKTE = PROJEKTMAPPEN.map((mappe) => ({
+  ...mappe,
+  bilder: REFERENZEN.filter((bild) => bild.projekt === mappe.slug),
+})).filter((mappe) => mappe.bilder.length > 0);
+
+export const WEITERE_REFERENZEN = REFERENZEN.filter((bild) => !bild.projekt);

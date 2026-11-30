@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { fetchPostSitemapEntries } from "@/lib/blog-queries";
 import { LEISTUNGEN_DETAILS } from "@/lib/leistungen-data";
+import { PROJEKTE } from "@/lib/referenzen-data";
 
 /**
  * WICHTIG:
@@ -73,5 +74,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
-  return [...staticEntries, ...leistungenEntries, ...blogEntries];
+  const projectEntries: MetadataRoute.Sitemap = PROJEKTE.map(({ slug }) => ({
+    url: `${BASE_URL}/referenzen/${slug}`,
+  }));
+
+  return [...staticEntries, ...leistungenEntries, ...projectEntries, ...blogEntries];
 }
