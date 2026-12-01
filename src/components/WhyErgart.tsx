@@ -4,6 +4,7 @@
 import { motion } from 'framer-motion';
 // KORREKTUR: 'CheckBadge' wurde durch den korrekten Namen 'BadgeCheck' ersetzt.
 import { HeartHandshake, Diamond, BadgeCheck } from 'lucide-react';
+import winter from "./winter/WinterDecorations.module.css";
 
 const reasons = [
   {
@@ -37,7 +38,7 @@ const WhyErgart = () => {
             return (
               <motion.div
                 key={reason.title}
-                className="card bg-card p-8 rounded-xl shadow-lg border border-border/20"
+                className={`card bg-card p-8 rounded-xl shadow-lg border border-border/20 ${winter.frostPanel}`}
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.5 }}

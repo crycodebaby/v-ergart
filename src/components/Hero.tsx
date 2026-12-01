@@ -3,8 +3,11 @@ import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 
 import { Section } from "@/components/ui/section";
+import { getAdventWeek } from "@/lib/advent";
 import WorkshopScene from "./home/WorkshopScene";
 import styles from "./home/WorkshopHero.module.css";
+import { AdventCandles } from "./winter/WinterDecorations";
+import winter from "./winter/WinterDecorations.module.css";
 
 export default function Hero() {
   return (
@@ -19,12 +22,13 @@ export default function Hero() {
             Leistungen ansehen
             <ArrowDownRight aria-hidden="true" size={17} />
           </Link>
+          <AdventCandles week={getAdventWeek()} />
         </div>
 
         <WorkshopScene />
 
         <div className={styles.team}>
-          <figure className={styles.teamImage}>
+          <figure className={`${styles.teamImage} ${winter.snowRim}`}>
             <Image
               src="/bilder_ordner/ueberuns/teamfoto-vor-hauptzentrale-ergart.webp"
               alt="Teammotiv mit fünf Personen in dunkelblauer Ergart-Arbeitskleidung"

@@ -189,7 +189,7 @@ export default function HomePage() {
           description="Praktische Tipps zu Fenstern, Gebäudepflege und Winterdienst, direkt aus der Arbeit in Neuss."
         />
       </Section>
-      <CTA />
+      <CTA winterScene />
     </>
   );
 }

@@ -79,6 +79,7 @@ export default async function RootLayout({
   const settings = await fetchSiteSettings();
   const christmasMode = getEffectiveChristmasMode(settings);
   const winterEnabled = settings?.winterDesignEnabled === true;
+  const winterSceneEnabled = winterEnabled || christmasMode === "full";
 
   return (
     <PlausibleProvider
@@ -90,7 +91,7 @@ export default async function RootLayout({
         lang="de"
         suppressHydrationWarning
         data-christmas={christmasMode}
-        data-winter={winterEnabled ? "on" : "off"}
+        data-winter={winterSceneEnabled ? "on" : "off"}
       >
         <head>
           {/* Google Consent Mode v2 Default State */}
@@ -146,12 +147,12 @@ export default async function RootLayout({
           <Providers>
             {/* Weihnachts-Effekte (Lichterkette, Gruß) - ganz oben */}
             <ChristmasProvider mode={christmasMode} greetingText={settings?.christmasGreetingText} winterEnabled={winterEnabled} />
-            {winterEnabled && <WinterSnowfall />}
+            {winterSceneEnabled && <WinterSnowfall />}
 
             {/* Schmale Mitteilungs-Leiste (vor Header) */}
             <AnnouncementTopBarProvider />
 
-            <Header winterDecoration={winterEnabled ? <WinterHeaderSnow /> : undefined} />
+            <Header winterDecoration={winterSceneEnabled ? <WinterHeaderSnow /> : undefined} />
 
             {/* Großes Mitteilungs-Banner (nach Header) */}
             <AnnouncementBannerProvider />
@@ -161,7 +162,7 @@ export default async function RootLayout({
               {children}
             </main>
 
-            <Footer winterDecoration={winterEnabled ? <WinterFooterScene /> : undefined} />
+            <Footer winterDecoration={winterSceneEnabled ? <WinterFooterScene /> : undefined} />
           </Providers>
 
           {/* UI-Utility kann außerhalb von main bleiben */}

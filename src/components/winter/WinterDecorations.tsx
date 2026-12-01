@@ -1,28 +1,59 @@
 import type { CSSProperties } from "react";
+import { Snowflake } from "lucide-react";
 import styles from "./WinterDecorations.module.css";
 
 const FLAKE_PATH = "M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4 1-1-4m13 7-4-1 1 4M4 14l4-1-1 4m13-7-4 1 1-4";
 
 export function WinterSnowfall() {
   return (
-    <div className={styles.snowfall} aria-hidden="true" data-winter-snowfall>
-      {Array.from({ length: 15 }, (_, index) => (
-        <svg
-          key={index}
-          className={styles.flake}
-          viewBox="0 0 24 24"
-          focusable="false"
-          style={{
-            left: `${4 + (index * 19) % 93}%`,
-            top: `${-7 + (index * 7) % 26}vh`,
-            width: `${9 + (index * 7) % 11}px`,
-            "--snow-drift": `${index % 2 === 0 ? 36 : -28}px`,
-            animationDelay: `${(index % 5) * -0.35}s`,
-          } as CSSProperties}
-        >
-          <path d={FLAKE_PATH} fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" />
-        </svg>
-      ))}
+    <div className={styles.snowControls}>
+      <label className={styles.snowToggle} title="Schneefall ein- oder ausblenden">
+        <input type="checkbox" className="sr-only" />
+        <Snowflake size={18} aria-hidden="true" />
+        <span className="sr-only">Schneefall ausblenden</span>
+      </label>
+      <div className={styles.snowfall} aria-hidden="true" data-winter-snowfall>
+        {Array.from({ length: 24 }, (_, index) => {
+          const isLarge = index % 3 === 0;
+          const drift = index % 2 === 0 ? 38 + (index * 11) % 43 : -30 - (index * 7) % 37;
+
+          return (
+            <svg
+              key={index}
+              className={styles.flake}
+              viewBox="0 0 24 24"
+              focusable="false"
+              style={{
+                left: `${4 + (index * 19) % 93}%`,
+                width: `${isLarge ? 11 + (index * 5) % 7 : 6 + (index * 3) % 7}px`,
+                "--snow-drift": `${drift}px`,
+                "--snow-opacity": isLarge ? 0.42 : 0.29,
+                animationDuration: `${15 + (index * 5) % 13}s`,
+                animationDelay: `-${((index * 2.73) % 26).toFixed(2)}s`,
+              } as CSSProperties}
+            >
+              {isLarge
+                ? <path d={FLAKE_PATH} fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" />
+                : <circle cx="12" cy="12" r="6" fill="currentColor" />}
+            </svg>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+export function AdventCandles({ week }: { week: number }) {
+  if (week === 0) return null;
+
+  return (
+    <div className={styles.advent} data-advent-week={week}>
+      <div className={styles.candleTray} aria-hidden="true">
+        {Array.from({ length: 4 }, (_, index) => (
+          <span key={index} className={styles.candle} data-lit={index < week} />
+        ))}
+      </div>
+      <span>{week}. Advent</span>
     </div>
   );
 }

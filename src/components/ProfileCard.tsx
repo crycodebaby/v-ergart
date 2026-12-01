@@ -13,6 +13,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import winter from "./winter/WinterDecorations.module.css";
 
 const ProfileCard = () => {
   const [selectedCertificate, setSelectedCertificate] = useState<string | null>(null);
@@ -33,7 +34,7 @@ const ProfileCard = () => {
     >
       <div className="container max-w-6xl mx-auto border border-border/50 rounded-2xl p-6 shadow-lg bg-card text-card-foreground backdrop-blur-sm">
         <div className="flex flex-wrap justify-center items-center gap-10">
-          <div className="profil-image flex-shrink-0">
+          <div className={`profil-image flex-shrink-0 ${winter.profilePortrait} ${winter.snowRim}`} data-snow-side="left">
             <Image
               src="/bilder_ordner/fensterbauer-neuss-profi.webp"
               alt="Alexander Ergart, Geschäftsführer des Hausmeister- und Fensterservice in Neuss"

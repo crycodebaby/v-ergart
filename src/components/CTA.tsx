@@ -4,8 +4,9 @@ import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import Image from "next/image";
+import winter from "./winter/WinterDecorations.module.css";
 
-const CTA = () => {
+const CTA = ({ winterScene = false }: { winterScene?: boolean }) => {
   const targetRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: targetRef,
@@ -14,7 +15,7 @@ const CTA = () => {
   const y = useTransform(scrollYProgress, [0, 1], ["-20%", "20%"]);
 
   return (
-    <section ref={targetRef} className="relative h-[60vh] overflow-hidden">
+    <section ref={targetRef} className={`relative h-[60vh] overflow-hidden ${winterScene ? winter.closingScene : ""}`}>
       <motion.div style={{ y }} className="absolute inset-0 z-0">
         <Image
           src="/bilder_ordner/startbilder/hausmeister-neuss-handwerksloesungen.webp"

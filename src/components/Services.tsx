@@ -6,6 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { CORE_SERVICES, SUPPLEMENTARY_SERVICES } from "@/lib/service-data";
+import winter from "./winter/WinterDecorations.module.css";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -59,7 +60,7 @@ const Services = () => {
                   <div className="h-full bg-card border border-border/40 rounded-2xl overflow-hidden hover:border-brand-blue/50 hover:shadow-xl transition-all duration-300 flex flex-col items-start text-left">
 
                     {/* Image with improved aspect ratio */}
-                    <div className="relative w-full aspect-[16/10] overflow-hidden bg-muted">
+                    <div className={`relative w-full aspect-[16/10] overflow-hidden bg-muted ${winter.snowRim}`} data-snow-side={index % 2 === 0 ? "right" : "left"}>
                       <Image
                         src={service.image}
                         alt={service.imageAlt}

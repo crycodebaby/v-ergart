@@ -7,6 +7,7 @@ import { Pause, Play } from "lucide-react";
 
 import WorkshopLighting from "./WorkshopLighting";
 import styles from "./WorkshopHero.module.css";
+import winter from "../winter/WinterDecorations.module.css";
 
 const FRONT_IMAGE = "/bilder_ordner/ueberuns/Toyota_AE_Folierung_1.webp";
 const REAR_IMAGE = "/bilder_ordner/ueberuns/Toyota_AE_Folierung_2.webp";
@@ -41,7 +42,7 @@ export default function WorkshopScene() {
   }
 
   return (
-    <div ref={stageRef} className={styles.stage} data-view={showRear ? "rear" : "front"}>
+    <div ref={stageRef} className={`${styles.stage} ${winter.workshop}`} data-view={showRear ? "rear" : "front"}>
       <div className={styles.imagePlane}>
         <div className={styles.frontView} aria-hidden={showRear}>
           <Image

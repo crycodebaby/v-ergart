@@ -3,26 +3,185 @@
   z-index: 2;
   inset: 0;
   overflow: clip;
-  color: hsl(var(--brand-text));
+  color: #4386ac;
   pointer-events: none;
 }
 
+:global(.dark) .snowfall { color: #cfefff; }
+
 .flake {
   position: absolute;
+  top: -1.5rem;
   height: auto;
-  animation: snow-drift 4.7s linear both;
+  animation: snow-drift linear infinite;
 }
+
+.snowToggle {
+  position: fixed;
+  z-index: 20;
+  bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  left: 0.75rem;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid hsl(var(--border));
+  border-radius: 50%;
+  background: hsl(var(--background));
+  color: hsl(var(--brand-text));
+  box-shadow: 0 2px 8px rgb(22 53 73 / 0.16);
+  cursor: pointer;
+}
+
+.snowToggle:has(input:focus-visible) {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+}
+
+.snowToggle:has(input:checked) { color: hsl(var(--muted-foreground)); }
+
+.snowToggle:has(input:checked)::after {
+  position: absolute;
+  width: 1.2rem;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: rotate(-45deg);
+  content: "";
+}
+
+.snowToggle:has(input:checked) + .snowfall { display: none; }
 
 @keyframes snow-drift {
   0% {
     opacity: 0;
     transform: translate3d(0, 0, 0) rotate(0deg);
   }
-  15%, 72% { opacity: 0.34; }
+  12%, 86% { opacity: var(--snow-opacity); }
   100% {
     opacity: 0;
-    transform: translate3d(var(--snow-drift), 57vh, 0) rotate(95deg);
+    transform: translate3d(var(--snow-drift), calc(100vh + 3rem), 0) rotate(125deg);
   }
+}
+
+.advent {
+  display: none;
+}
+
+:global(html[data-winter="on"]) .advent {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.65rem;
+  margin-top: 0.9rem;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.candleTray {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.28rem;
+  padding: 0.6rem 0.3rem 0.2rem;
+  border-bottom: 2px solid hsl(var(--border));
+  border-radius: 0 0 35% 35%;
+}
+
+.candle {
+  position: relative;
+  width: 0.39rem;
+  height: 0.63rem;
+  border: 1px solid hsl(var(--muted-foreground) / 0.5);
+  border-radius: 0.16rem 0.16rem 0.04rem 0.04rem;
+  background: hsl(var(--muted));
+}
+
+.candle:nth-child(even) { height: 0.8rem; }
+
+.candle[data-lit="true"] {
+  border-color: #b98352;
+  background: linear-gradient(90deg, #edc08d, #ffecd2);
+}
+
+.candle[data-lit="true"]::before {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  width: 0.29rem;
+  height: 0.42rem;
+  border-radius: 75% 30% 65% 45%;
+  background: linear-gradient(#eca34a, #ffe9aa);
+  box-shadow: 0 0 0.43rem #efa359;
+  transform: translateX(-50%) rotate(9deg);
+  content: "";
+}
+
+:global(html[data-winter="on"]) .workshop::before,
+:global(html[data-winter="on"]) .snowRim::after,
+:global(html[data-winter="on"]) .frostPanel::after,
+:global(html[data-winter="on"]) .closingScene::after {
+  position: absolute;
+  pointer-events: none;
+  content: "";
+}
+
+:global(html[data-winter="on"]) .workshop::before {
+  z-index: 2;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse at 9% -8%, #f5fbff 0 23%, #b8dbf0 36%, transparent 52%) left top / 32% 1.1rem no-repeat,
+    radial-gradient(ellipse at 92% -12%, #f9fcff 0 21%, #b9d5ea 36%, transparent 58%) right top / 34% 1.2rem no-repeat,
+    radial-gradient(circle at center, #fff5ca 0 1.5px, #ffc57d 2px, rgb(255 179 101 / 0.28) 4px, transparent 7px) center 0.6rem / 1.65rem 0.88rem repeat-x,
+    radial-gradient(ellipse at 50% 108%, rgb(155 205 240 / 0.27), transparent 57%);
+}
+
+:global(html[data-winter="on"]) .snowRim::after {
+  z-index: 1;
+  inset: 0 0 auto auto;
+  width: clamp(4.5rem, 27%, 8rem);
+  height: clamp(0.9rem, 2.4vw, 1.4rem);
+  background: linear-gradient(163deg, #fcfeff 8%, #ecf8ff 37%, #9cc4df 76%, #d2e8f7);
+  clip-path: polygon(0 0, 100% 0, 100% 42%, 93% 36%, 90% 82%, 86% 37%, 79% 34%, 76% 57%, 72% 33%, 61% 40%, 58% 100%, 53% 37%, 44% 34%, 41% 65%, 37% 27%, 22% 30%, 13% 17%);
+}
+
+:global(html[data-winter="on"]) .snowRim[data-snow-side="left"]::after {
+  right: auto;
+  left: 0;
+  transform: scaleX(-1);
+}
+
+:global(html[data-winter="on"]) .profilePortrait {
+  position: relative;
+}
+
+:global(html[data-winter="on"]) .profilePortrait::after {
+  top: 1px;
+  left: 0.35rem;
+  border-top-left-radius: 0.35rem;
+}
+
+:global(html[data-winter="on"]) .frostPanel {
+  position: relative;
+}
+
+:global(html[data-winter="on"]) .frostPanel::after {
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 0 rgb(206 235 251 / 0.78);
+  background:
+    radial-gradient(ellipse at 95% -8%, rgb(214 239 252 / 0.8), transparent 68%) top right / 28% 1rem no-repeat,
+    radial-gradient(ellipse at 0% 105%, rgb(129 192 226 / 0.23), transparent 69%) bottom left / 42% 1.7rem no-repeat;
+}
+
+:global(html[data-winter="on"]) .closingScene::after {
+  z-index: 1;
+  inset: 0;
+  background:
+    radial-gradient(circle, #fff5d6 0 1px, #efb779 2px, rgb(250 175 93 / 0.18) 5px, transparent 8px) left top / 2.45rem 1.05rem repeat-x,
+    radial-gradient(ellipse at 5% 85%, rgb(255 175 88 / 0.23), transparent 44%),
+    radial-gradient(ellipse at 98% 103%, rgb(137 192 231 / 0.27), transparent 47%);
 }
 
 .headerSnow {
@@ -84,6 +243,16 @@
   height: auto;
 }
 
+@media (max-width: 639px) {
+  .flake:nth-child(n + 11) { display: none; }
+}
+
+@media (max-width: 1023px) {
+  :global(body[data-apply-bar="1"]) .snowToggle {
+    bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .snowfall { display: none; }
+  .snowControls { display: none; }
 }

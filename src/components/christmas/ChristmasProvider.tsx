@@ -12,7 +12,6 @@ import {
 } from "@/lib/site-settings-queries";
 import { ChristmasGreeting } from "./ChristmasGreeting";
 import { ChristmasLights } from "./ChristmasLights";
-import { Snowfall } from "./Snowfall";
 import { ChristmasCornerDecorations, WinterCornerFrost } from "./ChristmasDecorations";
 
 type ChristmasProviderProps = {
@@ -33,9 +32,6 @@ export function ChristmasProvider({ mode, greetingText, winterEnabled }: Christm
       {/* === Voller Modus: Alle Effekte === */}
       {mode === "full" && !winterEnabled && (
         <>
-          {/* Schneefall (Desktop only, unter Inhalt, z-index 1) */}
-          <Snowfall />
-          
           {/* Frost-Effekt in den oberen Ecken */}
           <WinterCornerFrost />
           

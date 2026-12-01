@@ -23,6 +23,7 @@ import {
   TRUSTPILOT_CONFIGURED,
 } from "@/lib/reviews";
 import { cn } from "@/lib/utils";
+import winter from "./winter/WinterDecorations.module.css";
 
 type Metric = {
   value: string;
@@ -63,7 +64,7 @@ const Stats = () => {
         Stand <time dateTime="2026-09-30">30.09.26</time>
       </p>
 
-      <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border md:mt-12 lg:grid-cols-4">
+      <dl className={`mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border md:mt-12 lg:grid-cols-4 ${winter.frostPanel}`}>
         {metrics.map((metric) => (
           <div
             key={metric.label}
