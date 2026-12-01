@@ -45,7 +45,7 @@ export const ScrollToTopButton = () => {
           transition={{ duration: 0.3, ease: "easeOut" }}
           // Weicht der mobilen Bewerbungsleiste (JobMobileApplyBar) aus,
           // sobald diese sichtbar ist; ab lg gibt es die Leiste nicht.
-          className="fixed bottom-8 right-8 z-50 transition-[bottom] duration-300 [body[data-apply-bar='1']_&]:bottom-24 lg:[body[data-apply-bar='1']_&]:bottom-8"
+          className="fixed bottom-8 right-8 z-50 transition-[bottom] duration-300 [body[data-apply-bar='1']_&]:bottom-24 lg:[body[data-apply-bar='1']_&]:bottom-8 [body:has([data-contact-booking-open])_&]:hidden"
         >
           <button
             onClick={scrollToTop}

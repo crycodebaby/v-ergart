@@ -1,64 +1,45 @@
-"use client";
-
 import Image from "next/image";
-import { motion } from "framer-motion";
-import GoogleCalendarButton from "./GoogleCalendarButton";
-import { Phone, Mail } from "lucide-react";
+import { ArrowDown } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Section } from "@/components/ui/section";
 
 export default function KontaktHero() {
   return (
-    <section className="relative overflow-hidden">
-      <div className="container mx-auto grid md:grid-cols-2 gap-8 items-center px-4 py-16 lg:py-20">
-        {/* Text Simplified */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="order-2 md:order-1"
-        >
-          <div className="inline-flex items-center gap-2 mb-6 px-3 py-1.5 rounded-full bg-brand-blue/10 text-brand-blue border border-brand-blue/20 w-fit">
-            <span className="text-sm font-medium">Wir sind für Sie da</span>
-          </div>
-
-          <h1 className="text-4xl lg:text-5xl font-extrabold tracking-tight text-foreground mb-6">
-            Persönlich & <br />
-            <span className="text-brand-blue">direkt erreichbar.</span>
+    <Section spacing="compact">
+      <div className="grid items-center gap-6 md:grid-cols-2 md:gap-10 lg:gap-16">
+        <div className="min-w-0">
+          <h1 className="text-[clamp(2rem,4.4vw,3.35rem)] font-bold leading-[1.08] tracking-tight text-foreground">
+            Persönlich &amp;{" "}
+            <span className="block text-brand-text">direkt erreichbar.</span>
           </h1>
 
-          <p className="text-lg text-muted-foreground max-w-lg">
-            Beratung, Angebot oder ein dringender Termin:
-            Wir kümmern uns schnell und verbindlich um Ihr Anliegen.
+          <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
+            Ob Beratung, Angebot oder eine kurze Frage. Schreiben Sie uns oder
+            sprechen Sie direkt mit unserem Team.
           </p>
 
-          <div className="mt-8 flex gap-4 items-center">
-            <GoogleCalendarButton label="Termin direkt buchen" />
-            <span className="text-sm text-muted-foreground">Dauert nur 1 Min.</span>
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 sm:mt-6">
+            <Button asChild size="lg" className="px-5">
+              <a href="#anfrage">Anfrage schreiben</a>
+            </Button>
+            <a href="#kennenlerntermin" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-text underline-offset-4 hover:underline">
+              Kennenlerntermin
+              <ArrowDown size={16} aria-hidden="true" />
+            </a>
           </div>
+        </div>
 
-        </motion.div>
-
-        {/* Bild rechts – dein 800×1200 Motiv */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="order-1 md:order-2"
-        >
-          <div className="relative mx-auto max-w-md">
-            <div className="relative overflow-hidden rounded-2xl border border-border shadow-2xl">
-              <Image
-                src="/bilder_ordner/kontakt/team_ergart.webp"
-                alt="Das Team von Ergart, persönlich für Sie da"
-                width={800}
-                height={1200}
-                className="object-cover w-full h-auto"
-                sizes="(max-width: 768px) 90vw, 480px"
-                priority
-              />
-            </div>
-          </div>
-        </motion.div>
+        <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-border md:aspect-[4/3]">
+          <Image
+            src="/bilder_ordner/kontakt/team_ergart.webp"
+            alt="Das Team von Ergart"
+            fill
+            className="object-cover object-[center_33%]"
+            sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1279px) 48vw, 580px"
+            priority
+          />
+        </div>
       </div>
-    </section>
+    </Section>
   );
 }

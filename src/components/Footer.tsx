@@ -8,7 +8,7 @@
  * Footer nie auseinanderlaufen. Vorher fehlten hier Leistungen, Referenzen,
  * Über uns, Karriere und Kontakt komplett.
  *
- * Spalten (ab lg, 12er-Raster):
+ * Spalten (ab xl, 12er-Raster):
  *   4  Marke, Social (Facebook, TikTok, WhatsApp)
  *   2  Leistungen (Überschrift verlinkt auf die Übersicht)
  *   2  Fenster & Türen + Unternehmen
@@ -86,9 +86,9 @@ const Footer = ({ winterDecoration }: { winterDecoration?: ReactNode }) => {
             backgroundSize: "30px 30px, 30px 30px",
           }}
         >
-          <div className="grid grid-cols-2 gap-10 lg:grid-cols-12 lg:gap-8">
+          <div className="grid grid-cols-2 gap-10 md:grid-cols-4 md:gap-8 xl:grid-cols-12">
             {/* ─── Marke + Social ─────────────────────────────────────── */}
-            <div className="col-span-2 lg:col-span-4">
+            <div className="col-span-2 md:col-span-4">
               <Image
                 src="/bilder_ordner/AE_logo.svg"
                 alt="Logo Alexander Ergart"
@@ -129,7 +129,7 @@ const Footer = ({ winterDecoration }: { winterDecoration?: ReactNode }) => {
 
             {/* ─── Leistungen ─────────────────────────────────────────── */}
             {leistungen && (
-              <nav aria-label="Leistungen" className="lg:col-span-2">
+              <nav aria-label="Leistungen" className="xl:col-span-2">
                 <FooterHeading href={leistungen.href}>{leistungen.label}</FooterHeading>
                 <ul className="space-y-2">
                   {leistungen.children.map((child) => (
@@ -142,7 +142,7 @@ const Footer = ({ winterDecoration }: { winterDecoration?: ReactNode }) => {
             )}
 
             {/* ─── Fenster & Türen + Unternehmen ──────────────────────── */}
-            <div className="lg:col-span-2">
+            <div className="xl:col-span-2">
               {fensterTueren && (
                 <nav aria-label="Fenster und Türen">
                   <FooterHeading>{fensterTueren.label}</FooterHeading>
@@ -168,7 +168,7 @@ const Footer = ({ winterDecoration }: { winterDecoration?: ReactNode }) => {
             </div>
 
             {/* ─── Partner ───────────────────────────────────────────── */}
-            <div className="col-span-2 sm:col-span-1 lg:col-span-2">
+            <div className="col-span-2 sm:col-span-1 xl:col-span-2">
               <FooterHeading>Partner</FooterHeading>
               <ul className="space-y-2">
                 {PARTNER_LINKS.map((partner) => (
@@ -182,7 +182,7 @@ const Footer = ({ winterDecoration }: { winterDecoration?: ReactNode }) => {
             </div>
 
             {/* ─── Direktkontakt (NAP) ────────────────────────────────── */}
-            <div className="col-span-2 sm:col-span-1 lg:col-span-2">
+            <div className="col-span-2 sm:col-span-1 xl:col-span-2">
               <FooterHeading>Direktkontakt</FooterHeading>
               <ul className="space-y-4 text-sm">
                 <li className="flex items-center gap-3">

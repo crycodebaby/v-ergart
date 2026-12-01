@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Phone, Ruler, FileText, Hammer } from "lucide-react";
+import { CalendarDays, Phone, Ruler, FileText, Hammer } from "lucide-react";
 import FensterAnfrageForm from "@/components/FensterAnfrageForm";
 import WhatsAppButton from "@/components/contact/WhatsAppButton";
 
@@ -146,6 +146,15 @@ export default function FensterBeratung() {
             className="px-6 py-3 border-emerald-500/40 hover:border-emerald-500/60"
           />
         </div>
+
+        <Link
+          href="/kontakt#kennenlerntermin"
+          data-track="fenster-kennenlerntermin"
+          className="inline-flex min-h-11 items-center gap-2 text-center text-sm font-semibold text-brand-text underline-offset-4 hover:underline"
+        >
+          <CalendarDays size={17} className="shrink-0" aria-hidden="true" />
+          Offene Fragen? 15 Minuten zum Kennenlernen
+        </Link>
 
         <p className="text-center text-sm text-muted-foreground">
           Geht es um ein vorhandenes Fenster, das klemmt oder zieht?{" "}

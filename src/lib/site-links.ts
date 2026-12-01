@@ -8,7 +8,9 @@ export const SITE_LINKS = {
     blog: "/blog",
   },
   external: {
-    googleCalendarBooking: "https://calendar.app.google/ZYpM2cqo9omejSDR7",
+    googleCalendarBooking: "https://calendar.app.google/ZDvyFn7c9V33wrxt7",
+    googleCalendarEmbed:
+      "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1MA0ulKlHfeirufnpk1_lRocxDalkVyw15Eu8ruqo_E3nhx1Nh_KjMNkBOz7sYjt9YEm4wpw1T?gv=true",
     whatsappChat:
       "https://wa.me/4917666825889?text=Hallo%20Alexander%20Ergart%2C%20ich%20habe%20eine%20Anfrage%20%C3%BCber%20Ihre%20Website.",
     whatsappShareBase: "https://wa.me/",

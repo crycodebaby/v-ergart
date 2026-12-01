@@ -114,7 +114,7 @@ export const ABOUT_PAGE_DATA: AboutPageData = {
         trackingId: "about-hero-kontakt",
       },
       secondary: {
-        label: "Termin direkt buchen",
+          label: "Kennenlerntermin buchen",
         href: SITE_LINKS.external.googleCalendarBooking,
         kind: "external",
         trackingId: "about-hero-calendar",
@@ -300,7 +300,7 @@ export const ABOUT_PAGE_DATA: AboutPageData = {
         trackingId: "about-final-kontakt",
       },
       secondary: {
-        label: "Termin direkt buchen",
+          label: "Kennenlerntermin buchen",
         href: SITE_LINKS.external.googleCalendarBooking,
         kind: "external",
         trackingId: "about-final-calendar",

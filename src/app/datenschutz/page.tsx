@@ -186,6 +186,10 @@ export default function DatenschutzPage() {
           Auf unserer Website bieten wir die Möglichkeit, Online-Termine über Google Kalender (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) zu vereinbaren.
         </p>
         <p>
+          Der eingebettete Kalender auf der Kontaktseite wird erst geladen, wenn Sie „Freie Termine ansehen“ wählen.
+          Dann stellt Ihr Browser eine Verbindung zu Google her und übermittelt dabei unter anderem Ihre IP-Adresse.
+        </p>
+        <p>
           Wenn Sie einen Termin buchen, werden die eingegebenen Daten (Name, E-Mail, Terminwunsch) an Google übertragen.
         </p>
         <p>
@@ -269,7 +273,7 @@ export default function DatenschutzPage() {
           Möchten Sie das nicht, geben Sie die Adresse des Partners einfach direkt in Ihrem Browser ein, statt den Link anzuklicken. Dann wird nichts übermittelt.
         </p>
 
-        <h3>WhatsApp-Kontaktlink</h3>
+        <h3 id="whatsapp" className="scroll-mt-24">WhatsApp-Kontaktlink</h3>
         <p>
           Auf unserer Website können Sie uns über einen externen WhatsApp-Kontaktlink (wa.me) erreichen.
           Bei Nutzung des WhatsApp-Kontaktlinks werden Sie zu WhatsApp weitergeleitet. Dabei gelten die

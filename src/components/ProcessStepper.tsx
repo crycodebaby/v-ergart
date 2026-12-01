@@ -21,18 +21,15 @@
  * ─────────────────────────────────────────────────────────
  * - Große Schritt-Nummerierung (01–08) mit Bauhaus-Typographie
  * - Progress-Indicator oben
- * - Schritt 8 ("Abschluss") mit Termin-Buchungs-CTA
  * - Header-Badges: "13+ Jahre Erfahrung" + "Mitglied der HWK Düsseldorf"
  */
 "use client";
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import { Calendar, CheckCircle2, ChevronDown } from "lucide-react";
-import { SITE_LINKS } from "@/lib/site-links";
+import { CheckCircle2, ChevronDown } from "lucide-react";
 
 // ─── Konstanten ──────────────────────────────────────────────────────────────
 
@@ -136,33 +133,6 @@ function ProgressBar({ active, total }: { active: number; total: number }) {
           )}
         />
       ))}
-    </div>
-  );
-}
-
-/** Terminbuchungs-CTA (nur in letztem Schritt) */
-function BookingCTA() {
-  return (
-    <div className="mt-5 pt-5 border-t border-brand-blue/20">
-      <p className="text-sm text-muted-foreground mb-3">
-        Überzeugt? Vereinbaren Sie jetzt Ihren kostenlosen Beratungstermin:
-      </p>
-      <Link
-        href={SITE_LINKS.external.googleCalendarBooking}
-        target="_blank"
-        rel="noopener noreferrer"
-        data-track="process-stepper-calendar-cta"
-        className={cn(
-          "inline-flex items-center gap-2 rounded-lg",
-          "bg-primary text-primary-foreground px-5 py-2.5",
-          "text-sm font-semibold shadow-md",
-          "hover:opacity-90 active:scale-95 transition-all duration-200",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-        )}
-      >
-        <Calendar className="w-4 h-4 shrink-0" aria-hidden="true" />
-        Termin online buchen
-      </Link>
     </div>
   );
 }
@@ -313,7 +283,6 @@ export const ProcessStepper = () => {
             {processSteps.map((step, index) => {
               const isActive = activeStep === index;
               const isDone = index < activeStep;
-              const isLast = index === total - 1;
 
               return (
                 <div
@@ -402,7 +371,6 @@ export const ProcessStepper = () => {
                         {step.description}
                       </p>
 
-                      {isLast && <BookingCTA />}
                     </div>
                   </div>
                 </div>

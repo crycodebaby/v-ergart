@@ -256,3 +256,7 @@
 @media (prefers-reduced-motion: reduce) {
   .snowControls { display: none; }
 }
+
+:global(body:has([data-contact-booking-open])) .snowControls {
+  display: none;
+}

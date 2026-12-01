@@ -39,11 +39,13 @@ type ContactFormProps = {
   customServices?: string[];
   /** Optionale Quelle für Tracking (z.B. "Fensterservice Landingpage") */
   source?: string;
+  compact?: boolean;
 };
 
 export default function ContactForm({
   customServices,
-  source = "Kontaktseite"
+  source = "Kontaktseite",
+  compact = false,
 }: ContactFormProps = {}) {
   const [hasStarted, setHasStarted] = useState(false);
 
@@ -202,16 +204,17 @@ export default function ContactForm({
         className="hidden"
       />
 
-      {/* Headline/Badge */}
-      <div className="flex items-center gap-2">
-        <span className="inline-flex items-center gap-1 rounded-full border border-brand-blue/30 bg-brand-blue/10 px-2 py-1 text-xs font-medium text-brand-text">
-          <Sparkles size={14} />
-          Schnellanfrage
-        </span>
-        <span className="text-xs text-muted-foreground">
-          Antwort i. d. R. &lt; 24h
-        </span>
-      </div>
+      {!compact && (
+        <div className="flex items-center gap-2">
+          <span className="inline-flex items-center gap-1 rounded-full border border-brand-blue/30 bg-brand-blue/10 px-2 py-1 text-xs font-medium text-brand-text">
+            <Sparkles size={14} />
+            Schnellanfrage
+          </span>
+          <span className="text-xs text-muted-foreground">
+            Antwort i. d. R. &lt; 24h
+          </span>
+        </div>
+      )}
 
       <div className="grid md:grid-cols-2 gap-4">
         <div>
@@ -294,6 +297,7 @@ export default function ContactForm({
       </div>
 
       <ContactPrivacyNotice
+        compact={compact}
         consent={register("recaptchaConsent", {
           required: "Bitte erlauben Sie die Spam-Prüfung oder nutzen Sie den direkten Kontakt.",
         })}
