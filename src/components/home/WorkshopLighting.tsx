@@ -10,6 +10,15 @@ type WorkshopLightingProps = {
 };
 
 export default function WorkshopLighting({ view, dimming, idleRunning, paused }: WorkshopLightingProps) {
+  const frontSignals = (
+    <>
+      <span className={styles.signalFront} />
+      <span className={styles.signalFar} />
+      <span className={styles.signalMirror} />
+      <span className={styles.signalFrontTail} />
+    </>
+  );
+
   return (
     <motion.div
       className={styles.lights}
@@ -25,18 +34,12 @@ export default function WorkshopLighting({ view, dimming, idleRunning, paused }:
             <span className={styles.lightSpill} />
             <span className={styles.lampFar} />
             <span className={styles.lampNear} />
+            <span className={styles.frontTailGlow} />
           </div>
-          <div className={styles.startSignals}>
-            <span className={styles.signalFront} />
-            <span className={styles.signalMirror} />
-          </div>
+          <div className={styles.startSignals}>{frontSignals}</div>
           <span className={`${styles.lampFar} ${styles.idleGlow}`} />
-          <span className={`${styles.signalFar} ${styles.idleSignal} ${styles.farCue}`} />
           <span className={`${styles.lampNear} ${styles.idleGlow} ${styles.nearGlowCue}`} />
-          <div className={`${styles.idleSignal} ${styles.nearSignalCue}`}>
-            <span className={styles.signalFront} />
-            <span className={styles.signalMirror} />
-          </div>
+          <div className={styles.idleSignal}>{frontSignals}</div>
           <span className={`${styles.lightSpill} ${styles.idleGlow} ${styles.floorCue}`} />
         </>
       ) : (
@@ -47,10 +50,8 @@ export default function WorkshopLighting({ view, dimming, idleRunning, paused }:
             <span className={`${styles.upperBrake} ${styles.upperBrakeIdle}`} />
           </div>
           <div className={`${styles.rearCue} ${styles.reverseWhite}`} />
-          <div className={`${styles.rearCue} ${styles.rearLeftCue}`}>
+          <div className={`${styles.rearCue} ${styles.rearSignals}`}>
             <span className={styles.signalTailLeft} />
-          </div>
-          <div className={`${styles.rearCue} ${styles.rearRightCue}`}>
             <span className={styles.signalTailRight} />
             <span className={styles.signalRearMirror} />
           </div>
