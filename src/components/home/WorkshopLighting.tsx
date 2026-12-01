@@ -41,16 +41,23 @@ export default function WorkshopLighting({ view, dimming, idleRunning, paused }:
         </>
       ) : (
         <>
-          <div className={`${styles.tailRed} ${styles.ignition}`} />
-          <div className={`${styles.reverseWhite} ${styles.startReverse}`} />
-          <div className={styles.startSignals}>
-            <span className={styles.signalTailLeft} />
-            <span className={styles.signalTailRight} />
+          <div className={`${styles.tailRed} ${styles.ignition}`}>
+            <span className={`${styles.whiteLens} ${styles.whiteLensLeft}`} />
+            <span className={`${styles.whiteLens} ${styles.whiteLensRight}`} />
+            <span className={`${styles.upperBrake} ${styles.upperBrakeIdle}`} />
           </div>
-          <span className={`${styles.signalTailLeft} ${styles.idleSignal}`} />
-          <span className={`${styles.signalTailRight} ${styles.idleSignal} ${styles.nearSignalCue}`} />
-          <div className={`${styles.brakeGlow} ${styles.idleGlow} ${styles.nearGlowCue}`} />
-          <div className={`${styles.reverseWhite} ${styles.idleGlow} ${styles.floorCue}`} />
+          <div className={`${styles.rearCue} ${styles.reverseWhite}`} />
+          <div className={`${styles.rearCue} ${styles.rearLeftCue}`}>
+            <span className={styles.signalTailLeft} />
+          </div>
+          <div className={`${styles.rearCue} ${styles.rearRightCue}`}>
+            <span className={styles.signalTailRight} />
+            <span className={styles.signalRearMirror} />
+          </div>
+          <div className={`${styles.rearCue} ${styles.brakeGlow}`}>
+            <span className={styles.upperBrake} />
+          </div>
+          <div className={`${styles.rearCue} ${styles.workshopReflection}`} />
         </>
       )}
     </motion.div>

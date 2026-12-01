@@ -15,6 +15,7 @@
 .lights[data-lighting="rear"] {
   --ignition-delay: 260ms;
   --ignition-duration: 520ms;
+  --rear-period: 34s;
 }
 
 .lights > div {
@@ -31,9 +32,12 @@
   animation: turn-signal var(--blink-period) linear var(--first-blink) 3;
 }
 
-.startReverse {
+.rearCue {
   opacity: 0;
-  animation: reverse-check 1550ms ease-in-out 950ms;
+  animation-duration: var(--rear-period);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-play-state: paused;
 }
 
 .idleGlow,
@@ -46,11 +50,11 @@
   animation-name: idle-signal;
 }
 
-.lights[data-idle-running="true"] :is(.idleGlow, .idleSignal) {
+.lights[data-idle-running="true"] :is(.idleGlow, .idleSignal, .rearCue) {
   animation-play-state: running;
 }
 
-.lights[data-effects-paused="true"] :is(.ignition, .startSignals, .startReverse) {
+.lights[data-effects-paused="true"] :is(.ignition, .startSignals) {
   animation-play-state: paused;
 }
 
@@ -58,8 +62,8 @@
   opacity: 1 !important;
 }
 
-.lights[data-effects-paused="true"] :is(.startSignals, .startReverse),
-.lights[data-idle-running="false"] :is(.idleGlow, .idleSignal) {
+.lights[data-effects-paused="true"] .startSignals,
+.lights[data-idle-running="false"] :is(.idleGlow, .idleSignal, .rearCue) {
   opacity: 0 !important;
 }
 
@@ -73,7 +77,8 @@
 .signalFar,
 .signalMirror,
 .signalTailLeft,
-.signalTailRight {
+.signalTailRight,
+.signalRearMirror {
   position: absolute;
   top: var(--lens-y);
   left: var(--lens-x);
@@ -107,18 +112,34 @@
   --lens-angle: 28deg;
 }
 
+.signalTailLeft,
+.signalTailRight {
+  background: radial-gradient(ellipse, #fff0ae 7%, #ffb541 31%, rgb(255 122 13 / 0.69) 56%, transparent 76%);
+}
+
 .signalTailLeft {
-  --lens-x: 5.42%;
-  --lens-y: 51.77%;
-  --lens-width: 2.35%;
-  --lens-height: 4.1%;
+  --lens-x: 5.36%;
+  --lens-y: 50.96%;
+  --lens-width: 1.7%;
+  --lens-height: 2.45%;
 }
 
 .signalTailRight {
-  --lens-x: 36.86%;
-  --lens-y: 52%;
-  --lens-width: 3.25%;
-  --lens-height: 4.3%;
+  --lens-x: 36.92%;
+  --lens-y: 50.98%;
+  --lens-width: 2.52%;
+  --lens-height: 2.55%;
+  --lens-angle: 8deg;
+}
+
+.signalRearMirror {
+  --lens-x: 92.57%;
+  --lens-y: 48.16%;
+  --lens-width: 1.8%;
+  --lens-height: 3.05%;
+  --lens-angle: -5deg;
+
+  background: radial-gradient(ellipse, #fff4bb 9%, #ffbf60 30%, rgb(255 132 32 / 0.6) 51%, transparent 72%);
 }
 
 .lampNear,
@@ -163,30 +184,94 @@
 }
 
 .tailRed {
-  --red-lens: rgb(255 102 94 / 0.92) 4%, rgb(255 48 47 / 0.72) 34%, rgb(255 17 43 / 0.4) 57%, transparent 100%;
+  --red-lens: #ffb19b 12%, rgb(255 85 60 / 0.98) 37%, rgb(255 24 48 / 0.75) 61%, transparent 100%;
+  --bumper-lens: #ff967a 9%, rgb(255 60 49 / 0.98) 39%, rgb(255 21 41 / 0.74) 66%, transparent 100%;
 
   background:
-    radial-gradient(ellipse 1.45% 3.1% at 5.9% 49%, var(--red-lens)),
-    radial-gradient(ellipse 1.55% 1.75% at 5.88% 56.38%, var(--red-lens)),
-    radial-gradient(ellipse 2.2% 3.35% at 36.84% 48.74%, var(--red-lens)),
-    radial-gradient(ellipse 2.15% 1.95% at 36.84% 56.54%, var(--red-lens));
+    radial-gradient(ellipse 1.4% 2.36% at 5.98% 48.78%, var(--red-lens)),
+    radial-gradient(ellipse 1.28% 1.42% at 5.86% 56.34%, var(--red-lens)),
+    radial-gradient(ellipse 2.15% 2.77% at 36.8% 48.64%, var(--red-lens)),
+    radial-gradient(ellipse 2.08% 1.47% at 36.94% 56.52%, var(--red-lens)),
+    radial-gradient(ellipse 0.67% 0.83% at 5.82% 63.05%, var(--bumper-lens)),
+    radial-gradient(ellipse 0.69% 0.85% at 35.36% 63.69%, var(--bumper-lens)),
+    radial-gradient(ellipse 1.8% 1.6% at 5.82% 63.05%, rgb(255 37 52 / 0.46), transparent),
+    radial-gradient(ellipse 1.8% 1.6% at 35.36% 63.69%, rgb(255 37 52 / 0.47), transparent),
+    radial-gradient(ellipse 4.6% 6.9% at 36.9% 52.7%, rgb(253 30 55 / 0.31), transparent),
+    radial-gradient(ellipse 3.6% 6.4% at 5.55% 52.5%, rgb(253 30 55 / 0.27), transparent),
+    radial-gradient(ellipse 2.75% 4.85% at 36.58% 53.03%, rgb(152 210 255 / 0.31), transparent),
+    radial-gradient(ellipse 1.95% 4.45% at 5.74% 52.98%, rgb(171 217 255 / 0.32), transparent);
+}
+
+.whiteLens {
+  position: absolute;
+  background:
+    radial-gradient(ellipse at 60% 73%, #fffef9 13%, rgb(236 248 255 / 0.94) 39%, rgb(167 217 255 / 0.55) 66%, transparent 86%);
+}
+
+.whiteLensLeft {
+  top: 50.03%;
+  left: 4.84%;
+  width: 2.09%;
+  height: 5.41%;
+  clip-path: polygon(3% 3%, 31% 7%, 52% 23%, 62% 56%, 91% 67%, 96% 98%, 54% 92%, 18% 82%, 1% 64%);
+}
+
+.whiteLensRight {
+  top: 50.04%;
+  left: 34.84%;
+  width: 3.23%;
+  height: 5.76%;
+  clip-path: polygon(63% 1%, 84% 3%, 97% 13%, 99% 63%, 88% 76%, 67% 86%, 38% 95%, 4% 100%, 3% 57%, 27% 53%, 30% 25%, 43% 9%);
 }
 
 .reverseWhite {
-  --clear-lens: #fff 4%, rgb(220 241 255 / 0.94) 30%, rgb(171 210 255 / 0.44) 59%, transparent 100%;
+  --clear-lens: #fffef7 20%, #eff8ff 45%, rgb(167 218 255 / 0.85) 66%, transparent 100%;
 
+  animation-name: rear-reverse;
   background:
-    radial-gradient(ellipse 1.35% 1.55% at 5.9% 54.21%, var(--clear-lens)),
-    radial-gradient(ellipse 1.75% 1.7% at 36.57% 54.08%, var(--clear-lens)),
-    radial-gradient(ellipse 24% 4% at 15% 73%, rgb(191 220 255 / 0.22), transparent);
+    radial-gradient(ellipse 1.37% 1.9% at 5.86% 53.94%, var(--clear-lens)),
+    radial-gradient(ellipse 1.81% 2.16% at 36.52% 53.79%, var(--clear-lens)),
+    radial-gradient(ellipse 3.2% 3.4% at 5.95% 54.36%, rgb(170 216 255 / 0.2), transparent),
+    radial-gradient(ellipse 4.1% 3.8% at 36.35% 54.36%, rgb(172 219 255 / 0.29), transparent),
+    radial-gradient(ellipse 20% 5.3% at 9.5% 71.8%, rgb(176 214 255 / 0.19), transparent),
+    radial-gradient(ellipse 20% 5.1% at 33.6% 71.5%, rgb(190 223 255 / 0.29), transparent);
 }
 
 .brakeGlow {
+  animation-name: rear-brake;
   background:
-    radial-gradient(ellipse 3.45% 0.7% at 20.92% 30.3%, #ff8d7e, rgb(250 25 36 / 0.64) 60%, transparent),
-    radial-gradient(ellipse 18% 5% at 20% 72.5%, rgb(255 53 67 / 0.22), transparent),
-    radial-gradient(ellipse 2.3% 3.6% at 5.9% 49%, rgb(255 71 62 / 0.68), transparent),
-    radial-gradient(ellipse 3.05% 4.1% at 36.84% 48.74%, rgb(255 71 62 / 0.71), transparent);
+    radial-gradient(ellipse 6.4% 2.2% at 20.95% 30.24%, rgb(255 49 48 / 0.73), transparent),
+    radial-gradient(ellipse 1.5% 2.5% at 5.98% 48.91%, rgb(255 99 82 / 0.94), transparent),
+    radial-gradient(ellipse 2.31% 3% at 36.8% 48.64%, rgb(255 102 87 / 0.99), transparent),
+    radial-gradient(ellipse 12% 4.8% at 6.7% 70.7%, rgb(255 53 67 / 0.19), transparent),
+    radial-gradient(ellipse 16% 4.9% at 33% 70.7%, rgb(255 65 67 / 0.28), transparent);
+}
+
+.upperBrake {
+  position: absolute;
+  top: 30.24%;
+  left: 20.95%;
+  width: 5.2%;
+  height: 0.85%;
+  border-radius: 52% 32% 26% 25% / 25% 35% 33% 29%;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 8%, rgb(255 206 174 / 0.52) 9% 12%, transparent 13% 17%),
+    linear-gradient(#ff463d, #ff917a 55%, #ff332a);
+  box-shadow: 0 0 0.28rem rgb(255 92 69 / 0.87), 0 0 0.78rem rgb(255 54 46 / 0.84);
+  transform: translate(-50%, -50%) rotate(-2deg);
+}
+
+.upperBrakeIdle { opacity: 0.78; }
+
+.rearLeftCue { animation-name: rear-left; }
+.rearRightCue { animation-name: rear-right; }
+
+.workshopReflection {
+  animation-name: rear-workshop;
+  background:
+    radial-gradient(ellipse 18% 5% at 65% 62.7%, rgb(216 233 255 / 0.22), transparent),
+    radial-gradient(ellipse 29% 7% at 79% 71.5%, rgb(209 225 245 / 0.23), transparent),
+    radial-gradient(ellipse 11% 1% at 72% 33.4%, rgb(241 249 255 / 0.4), transparent);
 }
 
 @keyframes lights-on {
@@ -199,11 +284,6 @@
   9%, 43% { opacity: 1; }
 }
 
-@keyframes reverse-check {
-  0%, 100% { opacity: 0; }
-  32%, 64% { opacity: 1; }
-}
-
 @keyframes idle-signal {
   0%, 4%, 100% { opacity: 0; }
   1%, 2.8% { opacity: 1; }
@@ -214,6 +294,40 @@
   4%, 6% { opacity: 0.85; }
 }
 
+/* First a short light check, then separate turn signals and a late workshop reflection. */
+@keyframes rear-left {
+  0%, 8%, 9.65%, 10.4%, 12%, 23%, 24.7%, 25.55%, 27.1%, 28%, 29.65%, 88%, 89.65%, 90.5%, 92.15%, 100% { opacity: 0; }
+  8.22%, 9.43%, 10.62%, 11.78%,
+  23.22%, 24.48%, 25.77%, 26.88%, 28.22%, 29.43%,
+  88.22%, 89.43%, 90.72%, 91.93% { opacity: 1; }
+}
+
+@keyframes rear-right {
+  0%, 8%, 9.65%, 10.4%, 12%, 43%, 44.65%, 45.5%, 47.15%, 48%, 49.65%, 88%, 89.65%, 90.5%, 92.15%, 100% { opacity: 0; }
+  8.22%, 9.43%, 10.62%, 11.78%,
+  43.22%, 44.43%, 45.72%, 46.93%, 48.22%, 49.43%,
+  88.22%, 89.43%, 90.72%, 91.93% { opacity: 1; }
+}
+
+@keyframes rear-brake {
+  0%, 13%, 17.4%, 33.6%, 40.1%, 76%, 83%, 100% { opacity: 0; }
+  13.55%, 15.3% { opacity: 0.83; }
+  34.2%, 38.25%, 76.6%, 81.1% { opacity: 1; }
+}
+
+@keyframes rear-reverse {
+  0%, 2.5%, 7.8%, 52%, 61.8%, 100% { opacity: 0; }
+  3.4%, 6.8% { opacity: 0.94; }
+  53%, 60.3% { opacity: 1; }
+}
+
+@keyframes rear-workshop {
+  0%, 62% { opacity: 0; transform: translateX(-6%); }
+  67% { opacity: 0.78; }
+  72% { opacity: 0.69; }
+  76%, 100% { opacity: 0; transform: translateX(7%); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .lights {
     opacity: 0.65 !important;
@@ -221,7 +335,7 @@
 
   .ignition,
   .startSignals,
-  .startReverse,
+  .rearCue,
   .idleGlow,
   .idleSignal {
     animation: none;
